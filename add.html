@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Добавить точку приёма | Радиокарта Новосибирска</title>
+<link rel="stylesheet" type="text/css" href="style.css">
+
+</head>
+<body id="add-page">
+<div id="main">
+<div id="header">
+<a href="index.html"><img src="antenna.gif" width="28" height="28" alt=""></a>
+<h1>Радиокарта Новосибирска</h1>
+<ul class="menu"><li><a href="index.html">Карта</a></li><li><a href="zones.html">Все зоны</a></li><li><a class="current" href="add.html">Добавить точку</a></li></ul>
+</div>
+<h2 class="page-title">Добавить точку приёма</h2>
+<div id="sideright"><div class="panel">
+<h3>Как заполнить</h3>
+<p>Укажи место, где слышал станцию. Широта и долгота в десятичных градусах, частота в МГц.</p>
+<p>Можно вводить точку или запятую. Если название станции неизвестно, оставь поле пустым.</p>
+</div></div>
+<div id="content"><div class="form-frame">
+<form id="point" action="/api/points" method="post">
+<table cellspacing="0" cellpadding="6" summary="Поля для новой точки приёма">
+<tr><td><label for="lat">Широта</label></td><td><input id="lat" type="text" name="lat" inputmode="decimal" required></td></tr>
+<tr><td><label for="lon">Долгота</label></td><td><input id="lon" type="text" name="lon" inputmode="decimal" required></td></tr>
+<tr><td><label for="mhz">Частота в МГц</label></td><td><input id="mhz" type="text" name="mhz" inputmode="decimal" required></td></tr>
+<tr><td><label for="station">Радиостанция</label></td><td><input id="station" type="text" name="station" maxlength="100"></td></tr>
+</table>
+<button name="send" type="submit">Отправить</button>
+</form>
+<div id="msg" class="map-status" role="status"></div>
+</div></div>
+<div id="footer"><a href="index.html">Радиокарта</a> &nbsp; / &nbsp; Новосибирск</div>
+</div>
+<script type="text/javascript" src="site.js"></script>
+</body>
+</html>
