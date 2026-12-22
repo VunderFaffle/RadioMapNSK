@@ -19,7 +19,7 @@ PAGES = {
     "/antenna.gif": "antenna.gif",
 }
 TYPES = {
-    ".html": "text/html; charset=windows-1251",
+    ".html": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
     ".gif": "image/gif",
@@ -55,7 +55,7 @@ def init_db():
             db.execute("ALTER TABLE points RENAME TO old_points")
             db.execute("CREATE TABLE points " + SCHEMA)
             db.execute("INSERT INTO points (id, lat, lon, mhz) SELECT id, lat, lon, mhz FROM old_points")
-            for freq, station in dict((point[2], point[3]) for point in INITIAL_POINTS).items():
+            for freq, station in {freq: name for _, _, freq, name in INITIAL_POINTS}.items():
                 db.execute("UPDATE points SET station = ? WHERE mhz = ?", (station, freq))
             db.execute("DROP TABLE old_points")
         db.execute("CREATE TABLE IF NOT EXISTS points " + SCHEMA)

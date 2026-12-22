@@ -25,9 +25,8 @@ h1, h2, h3 { margin: 0; }
 .map-frame { position: relative; isolation: isolate; }
 #map { height: 490px; background: #deded4; z-index: 1; }
 .map-tag { position: absolute; top: 9px; right: 10px; z-index: 2; padding: 4px 8px; border: 1px solid #aeb3a9; border-radius: 0 6px 0 6px; background: #faf9f0; font-size: 11pt; pointer-events: none; }
-.map-overlay { position: absolute; left: 9px; bottom: 9px; z-index: 3; padding: 4px 8px; border: 1px solid #bba77d; background: #fff4d8; color: #58452c; border-radius: 4px 0 4px 0; font-size: 11pt; }
 .map-status { margin: 6px 0; color: #47534c; font-size: 12pt; }
-.map-overlay { margin: 0; }
+.map-overlay { position: absolute; left: 9px; bottom: 9px; z-index: 3; margin: 0; padding: 4px 8px; border: 1px solid #bba77d; background: #fff4d8; border-radius: 4px 0 4px 0; }
 #filter { margin-left: 7px; }
 .swatch { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border: 1px solid #666; }
 .list-frame { overflow-x: auto; }

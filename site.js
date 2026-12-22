@@ -89,9 +89,8 @@ if (mode === "map-page" && typeof L !== "undefined") {
     function renderMap() {
         group.clearLayers();
         legend.textContent = "";
-        var visible = zones(rows);
         var shown = 0;
-        for (var zone of visible) {
+        for (var zone of zones(rows)) {
             var freq = zone[0], points = zone[1];
             var names = stationNames(points);
             var item = document.createElement("li");
@@ -124,7 +123,7 @@ if (mode === "map-page" && typeof L !== "undefined") {
                 last = key;
                 renderMap();
             }
-        } catch (error) {
+        } catch {
             last = "";
             box.textContent = "Не получилось загрузить точки.";
         }
@@ -154,7 +153,7 @@ if (mode === "zone-page") {
                 row.insertCell().appendChild(mapLink(freq, "Открыть"));
             }
             box.textContent = data.length ? "" : "Зон пока нет.";
-        } catch (error) {
+        } catch {
             box.textContent = "Не получилось загрузить зоны.";
         }
     }
